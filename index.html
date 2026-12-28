@@ -31,7 +31,9 @@ blockquote{font-size:clamp(20px,3vw,32px);color:#4c4b43}.ref{color:#89915e;font-
 <section class="final reveal"><div class="kicker">BLESSINGS FOR 2027</div><h2>2027년에도<br>예배의 기쁨이 충만하기를</h2><p>주님의 평강과 은혜가<br>모든 성도님들의 가정과 삶에 함께하시기를 축복합니다.</p><div class="ref">세미래교회 · 2027</div></section>
 </main><footer>© 2027 SEMIRAE CHURCH</footer>
 <script>
-const slides=[...document.querySelectorAll('.slide')],names=['교회 사진 1','교회 사진 2','교회 사진 3','교회 사진 4','교회 사진 5','교회 사진 6','교회 사진 7','교회 사진 8','교회 사진 9','교회 사진 10','교회 사진 11'];let i=0;
+const slides=[...document.querySelectorAll('.slide')];
+const names=slides.map((_,index)=>`교회 사진 ${index+1} / ${slides.length}`);
+let i=0;
 function show(n){slides[i].classList.remove('active');i=(n+slides.length)%slides.length;slides[i].classList.add('active');document.getElementById('caption').textContent=names[i]}
 document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
 const a=document.getElementById('bgm'),b=document.getElementById('sound');let on=false;
